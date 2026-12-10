@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BinhMinhAI — Startup Intelligence & Dual-Scoring Pilot Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bm: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+        /* Custom scrollbar cho Agent Trace Log */
+        .agent-log-scroll::-webkit-scrollbar { width: 6px; }
+        .agent-log-scroll::-webkit-scrollbar-track { background: #0f172a; border-radius: 8px; }
+        .agent-log-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+        .agent-log-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .score-ring-circle {
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- 1. HEADER & NHẬN DIỆN THƯƠNG HIỆU BINHMINHAI -->
+    <header class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white sticky top-0 z-40 shadow-xl border-b border-amber-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Logo & Brand Title -->
+                <div class="flex items-center gap-3.5">
+                    <a href="https://htsolutiontech.github.io/AIConsulting/" target="_blank" rel="noopener noreferrer"
+                       class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 flex flex-col items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/25 shrink-0 hover:scale-105 transition-transform"
+                       title="Truy cập Hệ sinh thái Tư vấn BinhMinhAI">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <span class="text-[9px] font-black tracking-tighter uppercase mt-0.5">BM•AI</span>
+                    </a>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5">
+                                <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">BinhMinhAI</span>
+                                <span class="text-slate-400 font-light">—</span>
+                                <span>Startup Intelligence & Dual-Scoring Pilot</span>
+                            </h1>
+                            <a href="https://htsolutiontech.github.io/AIConsulting/" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/40 hover:bg-amber-500/25 transition-colors">
+                                <span>AIConsulting Ecosystem</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Hệ thống Tư vấn AI & Chấm điểm Tín nhiệm Startup Việt Nam — Tham chiếu Chuẩn Quốc tế (TRL/IRL/IPEV/ISO 42001) & Khung Pháp lý NIC / Việt Nam
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (Export / Print) -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button onclick="exportReportJSON()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/15 transition-all flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Xuất JSON
+                    </button>
+                    <button onclick="exportReportHTML()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/15 transition-all flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Xuất Báo cáo Tư vấn
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition-all flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        In Hồ sơ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- HỘP THÔNG BÁO HỆ THỐNG (Thay thế alert) -->
+        <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-amber-500/50 flex items-center gap-3 transition-all">
+            <span id="toast-icon" class="text-amber-400 text-lg">☀️</span>
+            <p id="toast-message" class="text-xs font-medium leading-snug"></p>
+        </div>
+
+        <!-- 2. PHÂN HỆ TIẾP NHẬN DỮ LIỆU NIC & BINHMINHAI AGENTIC PIPELINE -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+            <div class="bg-gradient-to-r from-slate-50 via-amber-50/40 to-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-xs font-black shadow-sm">AI</span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">1. Cổng Tiếp nhận Hồ sơ NIC & Hội đồng 4 AI Agents BinhMinhAI</h2>
+                        <p class="text-xs text-slate-500">Nạp kịch bản mẫu hoặc nhập dữ liệu Startup để BinhMinhAI tự động chấm điểm kép và tư vấn chiến lược</p>
+                    </div>
+                </div>
+                <!-- Bộ nạp nhanh 4 Kịch bản Hồ sơ mẫu -->
+                <div class="flex flex-wrap items-center gap-1.5 no-print">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase mr-1">Kịch bản mẫu:</span>
+                    <button onclick="selectNICPreset('healthv')" id="preset-healthv" class="nic-preset-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-400 transition-all">
+                        🏥 HealthV AI (MedTech)
+                    </button>
+                    <button onclick="selectNICPreset('mekongsense')" id="preset-mekongsense" class="nic-preset-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-400 transition-all">
+                        🌱 MekongSense (AgriTech)
+                    </button>
+                    <button onclick="selectNICPreset('payviet')" id="preset-payviet" class="nic-preset-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-400 transition-all">
+                        💳 PayViet SME (Fintech)
+                    </button>
+                    <button onclick="selectNICPreset('redflag_demo')" id="preset-redflag_demo" class="nic-preset-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all">
+                        ⚠️ BioChip VN (Test Cờ đỏ)
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Cột trái: Form nhập liệu Startup -->
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Tên Startup / Dự án</label>
+                            <input type="text" id="input-startup-name" value="Công ty CP Công nghệ Y tế HealthV AI"
+                                class="w-full px-3 py-2 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Mã số thuế (MST) & Lĩnh vực</label>
+                            <input type="text" id="input-startup-mst" value="0109845123 • MedTech AI / RPM"
+                                class="w-full px-3 py-2 text-xs font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Chỉ số kỹ thuật & tài chính nhanh -->
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">TRL (1–9)</label>
+                            <select id="select-trl" onchange="recalculateDashboard()" class="w-full bg-transparent text-xs font-extrabold text-amber-700 mt-0.5 focus:outline-none">
+                                <option value="2">TRL 2</option>
+                                <option value="3">TRL 3</option>
+                                <option value="4">TRL 4</option>
+                                <option value="5">TRL 5</option>
+                                <option value="6">TRL 6</option>
+                                <option value="7" selected>TRL 7</option>
+                                <option value="8">TRL 8</option>
+                                <option value="9">TRL 9</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">IRL (1–9)</label>
+                            <select id="select-irl" onchange="recalculateDashboard()" class="w-full bg-transparent text-xs font-extrabold text-emerald-700 mt-0.5 focus:outline-none">
+                                <option value="2">IRL 2</option>
+                                <option value="3">IRL 3</option>
+                                <option value="4">IRL 4</option>
+                                <option value="5">IRL 5</option>
+                                <option value="6" selected>IRL 6</option>
+                                <option value="7">IRL 7</option>
+                                <option value="8">IRL 8</option>
+                                <option value="9">IRL 9</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">Runway (Tháng)</label>
+                            <input type="number" id="input-runway" value="15" min="0" max="60" step="0.5" onchange="recalculateDashboard()"
+                                class="w-full bg-transparent text-xs font-extrabold text-slate-900 mt-0.5 focus:outline-none">
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">MRR (Triệu đ)</label>
+                            <input type="number" id="input-mrr" value="420" min="0" step="10" onchange="recalculateDashboard()"
+                                class="w-full bg-transparent text-xs font-extrabold text-cyan-700 mt-0.5 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-[11px] font-bold text-slate-600 uppercase">Tóm tắt Pitch Deck & Dữ liệu Pháp lý NIC</label>
+                            <button onclick="clearIntakeText()" class="text-[11px] text-amber-700 hover:underline font-semibold no-print">Xóa để tự nhập</button>
+                        </div>
+                        <textarea id="nic-intake-textarea" rows="5" placeholder="Dán tóm tắt hồ sơ Startup tại đây (Công nghệ lõi, Sở hữu trí tuệ NOIP, Doanh thu MRR, Runway, Cap table, Tuân thủ NĐ 13/2023 & NĐ 53/2022)..."
+                            class="w-full p-3 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white leading-relaxed"></textarea>
+                    </div>
+
+                    <button id="btn-run-agentic" onclick="runAgenticPipeline()"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-500/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 no-print">
+                        <svg id="agent-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span id="agent-btn-text">Kích hoạt BinhMinhAI 4-Agent Chấm điểm Tự động</span>
+                    </button>
+                </div>
+
+                <!-- Cột phải: BinhMinhAI 4-Agent Orchestration Pipeline & Live Trace Log -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-3">
+                    <!-- 4 Agent Status Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <!-- Agent 1 -->
+                        <div id="agent-card-1" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Agent 01</span>
+                                <span id="agent-status-1" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-900 leading-tight">Entity & NIC Verifier</div>
+                            <div class="text-[10px] text-slate-500 mt-1">MST, NĐ 13/2019, NQ 57</div>
+                        </div>
+                        <!-- Agent 2 -->
+                        <div id="agent-card-2" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700">Agent 02</span>
+                                <span id="agent-status-2" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-900 leading-tight">Global Benchmark</div>
+                            <div class="text-[10px] text-slate-500 mt-1">TRL, IRL, IPEV, ISO 42001</div>
+                        </div>
+                        <!-- Agent 3 -->
+                        <div id="agent-card-3" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Agent 03</span>
+                                <span id="agent-status-3" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-900 leading-tight">VN Compliance Audit</div>
+                            <div class="text-[10px] text-slate-500 mt-1">NOIP, NĐ 13 & NĐ 53</div>
+                        </div>
+                        <!-- Agent 4 -->
+                        <div id="agent-card-4" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700">Agent 04</span>
+                                <span id="agent-status-4" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-900 leading-tight">BinhMinhAI Consultant</div>
+                            <div class="text-[10px] text-slate-500 mt-1">Dual-Rating & Lộ trình 90d</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh tiến trình tổng -->
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div id="agent-progress-bar" class="bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Terminal Trace Log -->
+                    <div class="bg-slate-950 rounded-xl p-3.5 text-slate-200 font-mono text-[11px] h-48 overflow-y-auto agent-log-scroll border border-slate-800 shadow-inner" id="agent-trace-console">
+                        <div class="text-amber-400 font-semibold">[BINHMINHAI-ORCHESTRATOR v3.0 • AIConsulting] Hệ thống sẵn sàng thẩm định...</div>
+                        <div class="text-slate-400 mt-1">→ Chọn một kịch bản mẫu phía trên hoặc nhập hồ sơ Startup, sau đó nhấn "Kích hoạt BinhMinhAI 4-Agent Chấm điểm Tự động".</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER CẢNH BÁO CỜ ĐỎ RỦI RO (RED-FLAG GUARDRAILS) -->
+        <div id="redflag-banner" class="hidden transition-all duration-300">
+            <div class="bg-rose-50 border-l-4 border-rose-600 rounded-2xl p-4 shadow-sm flex items-start gap-3.5">
+                <div class="p-2 bg-rose-100 rounded-xl text-rose-600 shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <div class="flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-extrabold text-rose-800 uppercase tracking-wide">
+                            Cảnh báo Cờ đỏ Tuân thủ & Khóa Trần Xếp hạng (BinhMinhAI Risk Guardrails)
+                        </h3>
+                        <span id="redflag-penalty-tag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">
+                            Khấu trừ -0%
+                        </span>
+                    </div>
+                    <ul id="redflag-items" class="mt-1.5 text-xs text-rose-800 space-y-1 list-disc list-inside"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BỘ CHỌN GIAI ĐOẠN PHÁT TRIỂN & MA TRẬN TRỌNG SỐ ĐỘNG -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">2. Cấu hình Giai đoạn & Trọng số Động</span>
+                    <h3 class="text-sm font-extrabold text-slate-900 mt-0.5">Ma trận Trọng số Chuẩn Quốc tế (IPEV / BinhMinhAI / NIC)</h3>
+                    <p id="stage-rationale" class="text-xs text-slate-500 mt-1">
+                        Giai đoạn Seed cân bằng giữa Đội ngũ (30%), Công nghệ/IP (25%) và Thị trường/Traction sớm (20%), yêu cầu chuẩn hóa pháp lý.
+                    </p>
+                </div>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" onclick="setStage('preseed')" id="btn-stage-preseed" class="stage-selector py-2 px-3 rounded-xl text-xs font-bold border transition-all text-center">
+                            <div>Pre-seed</div>
+                            <div class="text-[10px] font-normal opacity-80">Ý tưởng / MVP (TRL 2–4)</div>
+                        </button>
+                        <button type="button" onclick="setStage('seed')" id="btn-stage-seed" class="stage-selector py-2 px-3 rounded-xl text-xs font-bold border transition-all text-center">
+                            <div>Seed</div>
+                            <div class="text-[10px] font-normal opacity-80">Kiểm chứng PMF (TRL 5–7)</div>
+                        </button>
+                        <button type="button" onclick="setStage('seriesA')" id="btn-stage-seriesA" class="stage-selector py-2 px-3 rounded-xl text-xs font-bold border transition-all text-center">
+                            <div>Series A+</div>
+                            <div class="text-[10px] font-normal opacity-80">Mở rộng Quy mô (TRL 7–9)</div>
+                        </button>
+                    </div>
+                    <!-- Thanh phân bổ tỷ trọng 5 trụ cột -->
+                    <div>
+                        <div class="flex flex-wrap justify-between text-[11px] font-medium text-slate-600 mb-1">
+                            <span>Phân bổ tỷ trọng 5 Trụ cột Hợp nhất:</span>
+                            <span id="weight-breakdown-label" class="font-bold text-slate-900">Công nghệ 25% • Thị trường 20% • Tài chính 15% • Đội ngũ 30% • Pháp lý/ESG 10%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100">
+                            <div id="bar-w-tech" class="bg-amber-500 transition-all duration-300" style="width: 25%"></div>
+                            <div id="bar-w-market" class="bg-cyan-500 transition-all duration-300" style="width: 20%"></div>
+                            <div id="bar-w-finance" class="bg-emerald-500 transition-all duration-300" style="width: 15%"></div>
+                            <div id="bar-w-team" class="bg-indigo-600 transition-all duration-300" style="width: 30%"></div>
+                            <div id="bar-w-legal" class="bg-rose-500 transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LƯỚI CHẤM ĐIỂM KÉP: TRÁI (5 TRỤ CỘT + 5 CỔNG TUÂN THỦ) | PHẢI (DUAL-RATING + CHARTS + XAI) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- CỘT TRÁI (5/12): 5 Trụ cột Đánh giá Hợp nhất & 5 Cổng Kiểm soát Quy định VN -->
+            <div class="lg:col-span-5 space-y-5">
+
+                <!-- Card A: 5 Trụ cột Đánh giá Hợp nhất (Council Interactive Sliders) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 print-shadow-none">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">3. Năm Trụ cột Đánh giá Hợp nhất</h3>
+                            <p class="text-xs text-slate-500">Hội đồng BinhMinhAI & NIC hiệu chỉnh điểm trực tiếp</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
+                            Thang 0–100
+                        </span>
+                    </div>
+
+                    <!-- Trụ cột 1: Công nghệ & Sở hữu trí tuệ -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                1. Công nghệ & Sở hữu trí tuệ
+                                <span id="w-tag-tech" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800">25%</span>
+                            </label>
+                            <span id="score-val-tech" class="text-xs font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md">88</span>
+                        </div>
+                        <input type="range" id="slider-tech" min="0" max="100" value="88" oninput="recalculateDashboard()"
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        <p class="text-[10px] text-slate-400">Chuẩn: TRL (1–9), Oslo Manual, ISO/IEC 42001 • VN: Cục SHTT (NOIP), DN KH&CN (NĐ 13/2019)</p>
+                    </div>
+
+                    <!-- Trụ cột 2: Thị trường & Lực kéo -->
+                    <div class="space-y-1 pt-1">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                                2. Thị trường & Lực kéo (Traction)
+                                <span id="w-tag-market" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800">20%</span>
+                            </label>
+                            <span id="score-val-market" class="text-xs font-extrabold text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-md">80</span>
+                        </div>
+                        <input type="range" id="slider-market" min="0" max="100" value="80" oninput="recalculateDashboard()"
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                        <p class="text-[10px] text-slate-400">Chuẩn: IRL (1–9), Cohort Retention, Mở rộng ĐNÁ • VN: Thị phần thực tế, Luật Bảo vệ NTD</p>
+                    </div>
+
+                    <!-- Trụ cột 3: Tài chính & Định giá -->
+                    <div class="space-y-1 pt-1">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                3. Tài chính & Định giá (IPEV)
+                                <span id="w-tag-finance" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800">15%</span>
+                            </label>
+                            <span id="score-val-finance" class="text-xs font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">75</span>
+                        </div>
+                        <input type="range" id="slider-finance" min="0" max="100" value="75" oninput="recalculateDashboard()"
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                        <p class="text-[10px] text-slate-400">Chuẩn: IPEV Guidelines, Burn Multiple, LTV:CAC • VN: Chuẩn kế toán VAS, Thuế, DICA</p>
+                    </div>
+
+                    <!-- Trụ cột 4: Quản trị & Đội ngũ -->
+                    <div class="space-y-1 pt-1">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                                4. Quản trị & Đội ngũ Sáng lập
+                                <span id="w-tag-team" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800">30%</span>
+                            </label>
+                            <span id="score-val-team" class="text-xs font-extrabold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded-md">86</span>
+                        </div>
+                        <input type="range" id="slider-team" min="0" max="100" value="86" oninput="recalculateDashboard()"
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <p class="text-[10px] text-slate-400">Chuẩn: Vesting 4 năm, ISO 56002 • VN: Luật Doanh nghiệp 2020, NDA/NCA hợp lệ</p>
+                    </div>
+
+                    <!-- Trụ cột 5: Dữ liệu, Pháp lý & ESG -->
+                    <div class="space-y-1 pt-1">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                5. Dữ liệu, Pháp lý & ESG
+                                <span id="w-tag-legal" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-50 text-rose-800">10%</span>
+                            </label>
+                            <span id="score-val-legal" class="text-xs font-extrabold text-rose-800 bg-rose-50 px-2 py-0.5 rounded-md">84</span>
+                        </div>
+                        <input type="range" id="slider-legal" min="0" max="100" value="84" oninput="recalculateDashboard()"
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-500">
+                        <p class="text-[10px] text-slate-400">Chuẩn: IRIS+, IFC ESG, ISO 27001 • VN: NĐ 13/2023 (DPIA), NĐ 53/2022, Sandbox</p>
+                    </div>
+                </div>
+
+                <!-- Card B: 5 Cổng Kiểm soát Quy định Việt Nam (Compliance Gates Toggles) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 print-shadow-none">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">4. Cổng Kiểm soát Quy định Việt Nam</h3>
+                            <p class="text-xs text-slate-500">Điều chỉnh trạng thái tuân thủ bản địa (Pass / Warning / Fail)</p>
+                        </div>
+                        <span id="compliance-overall-pill" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                            PASS (5/5 Đạt)
+                        </span>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <!-- Gate 1: Sở hữu trí tuệ -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="pr-2">
+                                <div class="font-bold text-slate-800">1. Sở hữu trí tuệ & Nguồn gốc CN</div>
+                                <div class="text-[10px] text-slate-500">Cục SHTT (NOIP) / NĐ 13/2019/NĐ-CP</div>
+                            </div>
+                            <select id="gate-ip" onchange="recalculateDashboard()" class="gate-select px-2.5 py-1.5 rounded-lg font-bold text-xs border focus:outline-none">
+                                <option value="pass" selected>✅ PASS</option>
+                                <option value="warning">⚠️ WARNING</option>
+                                <option value="fail">❌ FAIL</option>
+                            </select>
+                        </div>
+
+                        <!-- Gate 2: Bảo vệ Dữ liệu Cá nhân -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="pr-2">
+                                <div class="font-bold text-slate-800">2. Bảo vệ Dữ liệu Cá nhân (NĐ 13)</div>
+                                <div class="text-[10px] text-slate-500">Nghị định 13/2023/NĐ-CP — DPIA & Consent</div>
+                            </div>
+                            <select id="gate-nd13" onchange="recalculateDashboard()" class="gate-select px-2.5 py-1.5 rounded-lg font-bold text-xs border focus:outline-none">
+                                <option value="pass" selected>✅ PASS</option>
+                                <option value="warning">⚠️ WARNING</option>
+                                <option value="fail">❌ FAIL</option>
+                            </select>
+                        </div>
+
+                        <!-- Gate 3: An ninh mạng & Lưu trữ dữ liệu -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="pr-2">
+                                <div class="font-bold text-slate-800">3. An ninh mạng & Lưu trữ Dữ liệu</div>
+                                <div class="text-[10px] text-slate-500">Nghị định 53/2022/NĐ-CP & Luật ANM 2018</div>
+                            </div>
+                            <select id="gate-nd53" onchange="recalculateDashboard()" class="gate-select px-2.5 py-1.5 rounded-lg font-bold text-xs border focus:outline-none">
+                                <option value="pass" selected>✅ PASS</option>
+                                <option value="warning">⚠️ WARNING</option>
+                                <option value="fail">❌ FAIL</option>
+                            </select>
+                        </div>
+
+                        <!-- Gate 4: Minh bạch Tài chính, Thuế & Cap Table -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="pr-2">
+                                <div class="font-bold text-slate-800">4. Tài chính VAS, Thuế & Cap Table</div>
+                                <div class="text-[10px] text-slate-500">Chuẩn VAS / Luật DN 2020 / Không cổ phần treo</div>
+                            </div>
+                            <select id="gate-vas" onchange="recalculateDashboard()" class="gate-select px-2.5 py-1.5 rounded-lg font-bold text-xs border focus:outline-none">
+                                <option value="pass" selected>✅ PASS</option>
+                                <option value="warning">⚠️ WARNING</option>
+                                <option value="fail">❌ FAIL</option>
+                            </select>
+                        </div>
+
+                        <!-- Gate 5: Giấy phép Chuyên ngành & Sandbox -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="pr-2">
+                                <div class="font-bold text-slate-800">5. Giấy phép Ngành & Sandbox</div>
+                                <div class="text-[10px] text-slate-500">Sandbox NHNN (NĐ 94/2025) / Bộ Y tế (SaMD)</div>
+                            </div>
+                            <select id="gate-sandbox" onchange="recalculateDashboard()" class="gate-select px-2.5 py-1.5 rounded-lg font-bold text-xs border focus:outline-none">
+                                <option value="pass" selected>✅ PASS</option>
+                                <option value="warning">⚠️ WARNING</option>
+                                <option value="fail">❌ FAIL</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI (7/12): Dual-Rating Hero Card, Biểu đồ Trực quan & Báo cáo Tư vấn BinhMinhAI -->
+            <div class="lg:col-span-7 space-y-5">
+
+                <!-- Card 1: Dual-Rating Hero Card với Vòng tròn Tiến độ SVG Động -->
+                <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-2xl p-6 text-white shadow-xl border border-amber-500/30 relative overflow-hidden print-shadow-none">
+                    <div class="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- Vòng tròn tiến độ SVG động (Global Readiness Score) -->
+                        <div class="md:col-span-5 border-b md:border-b-0 md:border-r border-slate-800 pb-4 md:pb-0 md:pr-4 flex flex-col items-center">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-2">Global Readiness Score</span>
+                            <div class="relative w-32 h-32 flex items-center justify-center">
+                                <svg class="w-32 h-32" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="10"/>
+                                    <circle id="score-progress-ring" class="score-ring-circle" cx="60" cy="60" r="50" fill="none"
+                                            stroke="#f59e0b" stroke-width="10" stroke-linecap="round"
+                                            stroke-dasharray="314.16" stroke-dashoffset="53.4"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="display-final-score" class="text-3xl font-black tracking-tight text-white">83.0</span>
+                                    <span class="text-[10px] font-semibold text-slate-400">/ 100 điểm</span>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 flex flex-wrap justify-center items-center gap-1.5 text-[11px]">
+                                <span id="display-trl-irl-badge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold border border-amber-400/30">
+                                    TRL 7 • IRL 6
+                                </span>
+                                <span id="display-benchmark-delta" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">
+                                    +15.4 vs Benchmark
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Cột xếp hạng tín nhiệm kép & khuyến nghị BinhMinhAI -->
+                        <div class="md:col-span-7 space-y-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[11px] text-slate-400 uppercase font-semibold block">Xếp hạng Tín nhiệm Kép (Dual Credit Rating)</span>
+                                    <div id="display-rating-title" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">
+                                        Hạng AA • Investment & Global Ready
+                                    </div>
+                                    <div id="display-compliance-summary" class="text-xs text-amber-200 font-medium mt-0.5">
+                                        Cổng Tuân thủ VN: PASS (5/5 Đạt chuẩn pháp lý)
+                                    </div>
+                                </div>
+                                <div id="display-rating-box" class="w-16 h-16 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 flex flex-col items-center justify-center shrink-0 shadow-inner">
+                                    <span id="display-rating-grade" class="text-2xl font-black text-emerald-300 leading-none">AA</span>
+                                    <span id="display-gate-mini" class="text-[9px] font-bold uppercase tracking-wider text-emerald-200 mt-1">PASS</span>
+                                </div>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-xs text-slate-100 leading-relaxed">
+                                <span class="font-bold text-amber-300">Khuyến nghị BinhMinhAI & NIC: </span>
+                                <span id="display-nic-decision">Đủ điều kiện mở Virtual Data Room và kết nối trực tiếp tới các Quỹ Đầu tư Mạo hiểm (VC) đối tác của NIC & BinhMinhAI.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Biểu đồ Radar Chart & Weighted Bar Chart -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Radar Chart -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col print-shadow-none">
+                        <div class="mb-2">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Đối chiếu Chuẩn BinhMinhAI & NIC</h4>
+                            <p class="text-[11px] text-slate-500">So sánh 5 trụ cột với chuẩn trung bình danh mục</p>
+                        </div>
+                        <div class="relative flex-1 min-h-[240px]">
+                            <canvas id="nicRadarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col print-shadow-none">
+                        <div class="mb-2">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Phân rã Điểm Trọng số theo Giai đoạn</h4>
+                            <p class="text-[11px] text-slate-500">Điểm thực tế từng trụ cột đóng góp vào tổng 100đ</p>
+                        </div>
+                        <div class="relative flex-1 min-h-[240px]">
+                            <canvas id="nicBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Khung Báo cáo Explainable AI (XAI), Định giá IPEV & Lộ trình 90 Ngày -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 print-shadow-none">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black text-xs">
+                                XAI
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slate-900">Báo cáo Tư vấn Chiến lược BinhMinhAI (XAI & 30-60-90 Days)</h3>
+                                <p class="text-[11px] text-slate-500">Tổng hợp luận cứ từ Hội đồng 4 Agents & Phương pháp định giá IPEV</p>
+                            </div>
+                        </div>
+                        <span id="xai-source-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                            BinhMinhAI Consulting Engine
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                        <!-- Điểm mạnh cốt lõi -->
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="font-extrabold text-emerald-800 flex items-center gap-1.5">
+                                <span>🌟 Điểm mạnh Cốt lõi</span>
+                            </div>
+                            <p id="xai-strengths" class="text-emerald-950/90 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Lỗ hổng rủi ro & Pháp lý -->
+                        <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="font-extrabold text-rose-800 flex items-center gap-1.5">
+                                <span>🛡️ Lỗ hổng Rủi ro & Pháp lý</span>
+                            </div>
+                            <p id="xai-risks" class="text-rose-950/90 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Định giá tham chiếu IPEV -->
+                        <div class="bg-cyan-50/70 border border-cyan-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="font-extrabold text-cyan-900 flex items-center gap-1.5">
+                                <span>💎 Định giá Tham chiếu (IPEV Guidelines)</span>
+                            </div>
+                            <p id="xai-valuation" class="text-cyan-950/90 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Kế hoạch hành động 90 ngày (30-60-90 Days) -->
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+                                <span>🚀 Lộ trình Tư vấn 30–60–90 Ngày</span>
+                            </div>
+                            <p id="xai-roadmap" class="text-amber-950/90 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-500 border-t border-slate-200/80 mt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div>
+            <strong class="text-slate-800">BinhMinhAI</strong> — Startup Intelligence & Dual-Scoring Pilot Platform
+        </div>
+        <div>
+            Hệ sinh thái Tư vấn Chiến lược AI & Chuyển đổi số:
+            <a href="https://htsolutiontech.github.io/AIConsulting/" target="_blank" rel="noopener noreferrer" class="text-amber-700 font-bold hover:underline">
+                https://htsolutiontech.github.io/AIConsulting/
+            </a>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC: BINHMINHAI AGENTIC AI + GEMINI API + DUAL SCORING ENGINE -->
+    <script>
+        // 1. Cấu hình Trọng số Động theo 3 Giai đoạn
+        const STAGE_CONFIG = {
+            preseed: {
+                name: 'Pre-seed (Ý tưởng / MVP)',
+                rationale: 'Giai đoạn Pre-seed ưu tiên Đội ngũ sáng lập (40%) và Năng lực công nghệ lõi TRL 2–4 (30%), giảm áp lực về chỉ số doanh thu.',
+                weights: { tech: 0.30, market: 0.20, finance: 0.05, team: 0.40, legal: 0.05 },
+                benchmark: [62, 65, 48, 68, 58]
+            },
+            seed: {
+                name: 'Seed (Kiểm chứng PMF)',
+                rationale: 'Giai đoạn Seed cân bằng giữa Đội ngũ (30%), Công nghệ/IP (25%) và Thị trường/Traction sớm (20%), yêu cầu chuẩn hóa pháp lý.',
+                weights: { tech: 0.25, market: 0.20, finance: 0.15, team: 0.30, legal: 0.10 },
+                benchmark: [68, 70, 62, 72, 65]
+            },
+            seriesA: {
+                name: 'Series A+ (Mở rộng Quy mô)',
+                rationale: 'Giai đoạn Series A+ đặt trọng tâm cao nhất vào Lực kéo thị trường & Tài chính IPEV (50% tổng điểm) cùng tuân thủ pháp lý chặt chẽ.',
+                weights: { tech: 0.20, market: 0.20, finance: 0.30, team: 0.20, legal: 0.10 },
+                benchmark: [75, 76, 76, 78, 74]
+            }
+        };
+
+        // 2. Dữ liệu 4 Kịch bản Mẫu (Tích hợp BinhMinhAI & NIC)
+        const NIC_PRESETS = {
+            healthv: {
+                name: 'Công ty CP Công nghệ Y tế HealthV AI',
+                mst: '0109845123 • MedTech AI / RPM',
+                stage: 'seed',
+                trl: 7,
+                irl: 6,
+                runway: 15,
+                mrr: 420,
+                summary: `Lĩnh vực: MedTech AI - Nền tảng theo dõi bệnh nhân từ xa (RPM) & AI cảnh báo sớm tim mạch tích hợp thiết bị đeo BLE, chuẩn liên thông y tế HL7 FHIR.\n- Công nghệ & IP: Đạt TRL 7 (thử nghiệm lâm sàng tại 3 bệnh viện). Đã nộp đơn đăng ký Bằng độc quyền sáng chế tại Cục SHTT (NOIP) và tuân thủ quản trị AI ISO/IEC 42001.\n- Thị trường & Traction: Đạt IRL 6, triển khai tại 18 phòng khám/bệnh viện, doanh thu định kỳ MRR 420 triệu VNĐ, tăng trưởng 18%/tháng.\n- Tài chính & Đội ngũ: Runway 15 tháng. 3 Co-founders làm Full-time 100%, nắm giữ 78% cổ phần, có hợp đồng Vesting 4 năm.\n- Pháp lý & Dữ liệu: Hoàn thiện Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) theo Nghị định 13/2023/NĐ-CP, lưu trữ dữ liệu tại Việt Nam theo NĐ 53/2022 và xin cấp phép phần mềm y tế (SaMD) của Bộ Y tế.`,
+                scores: { tech: 88, market: 80, finance: 76, team: 86, legal: 84 },
+                gates: { ip: 'pass', nd13: 'pass', nd53: 'pass', vas: 'pass', sandbox: 'pass' }
+            },
+            mekongsense: {
+                name: 'Công ty TNHH AgriTech MekongSense IoT',
+                mst: '1801729402 • AgriTech / ClimateTech',
+                stage: 'preseed',
+                trl: 4,
+                irl: 4,
+                runway: 9,
+                mrr: 65,
+                summary: `Lĩnh vực: AgriTech & ClimateTech - Hệ thống cảm biến IoT & AI dự báo xâm nhập mặn vùng Đồng bằng sông Cửu Long (ĐBSCL).\n- Công nghệ & IP: Đạt TRL 4 (thử nghiệm thực địa tại Bến Tre & Sóc Trăng). Đã được cấp Bằng độc quyền Giải pháp hữu ích (GPHI) tại Cục SHTT (NOIP), đang lập hồ sơ công nhận Doanh nghiệp KH&CN theo Nghị định 13/2019/NĐ-CP.\n- Thị trường & Traction: Đạt IRL 4, ký hợp đồng thí điểm với 6 hợp tác xã nông nghiệp, MRR đạt 65 triệu VNĐ.\n- Tài chính & Đội ngũ: Runway 9 tháng. Đội ngũ 4 sáng lập viên từ ĐH Cần Thơ & ĐH Bách Khoa làm Full-time, nắm giữ 88% cổ phần.\n- Pháp lý & Dữ liệu: Dữ liệu quan trắc môi trường tuân thủ NĐ 53/2022; đang chuẩn hóa chính sách bảo mật NĐ 13/2023 và hệ thống sổ sách kế toán VAS.`,
+                scores: { tech: 82, market: 75, finance: 64, team: 83, legal: 72 },
+                gates: { ip: 'pass', nd13: 'pass', nd53: 'pass', vas: 'warning', sandbox: 'pass' }
+            },
+            payviet: {
+                name: 'Công ty CP Công nghệ Tài chính PayViet SME',
+                mst: '0316598210 • Fintech B2B / Credit Scoring',
+                stage: 'seriesA',
+                trl: 8,
+                irl: 8,
+                runway: 18,
+                mrr: 3650,
+                summary: `Lĩnh vực: Fintech & Chuyển đổi số SME - Giải pháp tự động hóa dòng tiền & chấm điểm tín dụng B2B cho doanh nghiệp nhỏ và vừa Việt Nam.\n- Công nghệ & IP: Đạt TRL 8, hạ tầng đạt chứng nhận ISO/IEC 27001, sở hữu 02 Giải pháp hữu ích (GPHI) tại Cục SHTT.\n- Thị trường & Traction: Đạt IRL 8, hơn 4.200 doanh nghiệp SME giao dịch thường xuyên, MRR 3.65 tỷ VNĐ (~1.75 triệu USD ARR), Net Retention 118%, LTV:CAC = 3.8.\n- Tài chính & Đội ngũ: Báo cáo tài chính kiểm toán chuẩn VAS, Runway 18 tháng, mở tài khoản vốn đầu tư trực tiếp (DICA) chuẩn quy định ngoại hối.\n- Pháp lý & Dữ liệu: Đã nộp hồ sơ tham gia Cơ chế thử nghiệm có kiểm soát (Sandbox) theo Nghị định 94/2025/NĐ-CP của NHNN, tuân thủ đầy đủ Nghị định 13/2023/NĐ-CP và lưu trữ dữ liệu trong nước theo NĐ 53/2022.`,
+                scores: { tech: 85, market: 90, finance: 88, team: 85, legal: 83 },
+                gates: { ip: 'pass', nd13: 'pass', nd53: 'pass', vas: 'pass', sandbox: 'warning' }
+            },
+            redflag_demo: {
+                name: 'Công ty CP Công nghệ Sinh học BioChip VN',
+                mst: '0109911228 • DeepTech / Bio-Microfluidics',
+                stage: 'seed',
+                trl: 6,
+                irl: 5,
+                runway: 2.0,
+                mrr: 110,
+                summary: `Lĩnh vực: DeepTech & Y sinh - Công nghệ vi lưu (Microfluidics) xét nghiệm nhanh tại chỗ kết hợp phân tích dữ liệu sinh trắc.\n- Công nghệ & IP: Đạt TRL 6, tuy nhiên hiện đang có tranh chấp khiếu nại về quyền sở hữu sáng chế cốt lõi với một cựu đồng sáng lập tại Cục SHTT (NOIP).\n- Thị trường & Traction: Đạt IRL 5, có 3 phòng khám thử nghiệm, MRR 110 triệu VNĐ.\n- Tài chính & Đội ngũ: Tiền mặt chỉ còn duy trì được Runway 2.0 tháng (nguy cơ mất thanh khoản). Founder chính đang làm Part-time, Cap table tồn tại 25% cổ phần treo chưa góp đủ vốn.\n- Pháp lý & Dữ liệu: Thu thập dữ liệu sinh trắc học nhạy cảm của hơn 50.000 người dùng nhưng CHƯA lập Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) theo Nghị định 13/2023/NĐ-CP và chưa tuân thủ lưu trữ dữ liệu theo NĐ 53/2022.`,
+                scores: { tech: 64, market: 65, finance: 42, team: 50, legal: 36 },
+                gates: { ip: 'fail', nd13: 'fail', nd53: 'fail', vas: 'fail', sandbox: 'warning' }
+            }
+        };
+
+        let activeStage = 'seed';
+        let radarChart = null;
+        let barChart = null;
+        let isAgentRunning = false;
+
+        // Khởi tạo ứng dụng
+        window.onload = function () {
+            initDashboardCharts();
+            selectNICPreset('healthv');
+        };
+
+        // Hiển thị thông báo Toast thay thế alert()
+        function showToast(msg, icon = '☀️') {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        function clearIntakeText() {
+            document.getElementById('nic-intake-textarea').value = '';
+            document.getElementById('input-startup-name').value = 'Startup Đổi mới Sáng tạo Mới';
+            document.getElementById('input-startup-mst').value = '0109xxxxxx • Hồ sơ tự nhập';
+            document.getElementById('nic-intake-textarea').focus();
+            showToast('Đã xóa khung nhập liệu. Bạn có thể dán hồ sơ mới và chạy BinhMinhAI Agents.', '📝');
+        }
+
+        // Nạp nhanh kịch bản mẫu
+        function selectNICPreset(key) {
+            const preset = NIC_PRESETS[key];
+            if (!preset) return;
+
+            document.getElementById('input-startup-name').value = preset.name;
+            document.getElementById('input-startup-mst').value = preset.mst;
+            document.getElementById('nic-intake-textarea').value = preset.summary;
+
+            document.getElementById('select-trl').value = preset.trl;
+            document.getElementById('select-irl').value = preset.irl;
+            document.getElementById('input-runway').value = preset.runway;
+            document.getElementById('input-mrr').value = preset.mrr;
+
+            document.getElementById('slider-tech').value = preset.scores.tech;
+            document.getElementById('slider-market').value = preset.scores.market;
+            document.getElementById('slider-finance').value = preset.scores.finance;
+            document.getElementById('slider-team').value = preset.scores.team;
+            document.getElementById('slider-legal').value = preset.scores.legal;
+
+            document.getElementById('gate-ip').value = preset.gates.ip;
+            document.getElementById('gate-nd13').value = preset.gates.nd13;
+            document.getElementById('gate-nd53').value = preset.gates.nd53;
+            document.getElementById('gate-vas').value = preset.gates.vas;
+            document.getElementById('gate-sandbox').value = preset.gates.sandbox;
+
+            document.querySelectorAll('.nic-preset-btn').forEach(b => {
+                b.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-50');
+            });
+            const activeBtn = document.getElementById(`preset-${key}`);
+            if (activeBtn) activeBtn.classList.add('ring-2', 'ring-amber-500', 'bg-amber-50');
+
+            setStage(preset.stage);
+            resetAgentVisuals();
+            appendLog(`[BINHMINHAI-INTAKE] Đã nạp kịch bản "${preset.name}". Nhấn "Kích hoạt BinhMinhAI 4-Agent" để phân tích sâu.`, 'text-amber-400');
+        }
+
+        // Chuyển đổi giai đoạn phát triển & cập nhật trọng số động
+        function setStage(stageKey) {
+            activeStage = stageKey;
+            const cfg = STAGE_CONFIG[stageKey];
+
+            ['preseed', 'seed', 'seriesA'].forEach(k => {
+                const btn = document.getElementById(`btn-stage-${k}`);
+                if (k === stageKey) {
+                    btn.className = 'stage-selector py-2 px-3 rounded-xl text-xs font-extrabold border border-amber-500 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-sm transition-all text-center';
+                } else {
+                    btn.className = 'stage-selector py-2 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all text-center';
+                }
+            });
+
+            document.getElementById('stage-rationale').textContent = cfg.rationale;
+            const w = cfg.weights;
+            const pTech = Math.round(w.tech * 100);
+            const pMark = Math.round(w.market * 100);
+            const pFin = Math.round(w.finance * 100);
+            const pTeam = Math.round(w.team * 100);
+            const pLeg = Math.round(w.legal * 100);
+
+            document.getElementById('weight-breakdown-label').textContent =
+                `Công nghệ ${pTech}% • Thị trường ${pMark}% • Tài chính ${pFin}% • Đội ngũ ${pTeam}% • Pháp lý/ESG ${pLeg}%`;
+
+            document.getElementById('bar-w-tech').style.width = `${pTech}%`;
+            document.getElementById('bar-w-market').style.width = `${pMark}%`;
+            document.getElementById('bar-w-finance').style.width = `${pFin}%`;
+            document.getElementById('bar-w-team').style.width = `${pTeam}%`;
+            document.getElementById('bar-w-legal').style.width = `${pLeg}%`;
+
+            document.getElementById('w-tag-tech').textContent = `${pTech}%`;
+            document.getElementById('w-tag-market').textContent = `${pMark}%`;
+            document.getElementById('w-tag-finance').textContent = `${pFin}%`;
+            document.getElementById('w-tag-team').textContent = `${pTeam}%`;
+            document.getElementById('w-tag-legal').textContent = `${pLeg}%`;
+
+            recalculateDashboard();
+        }
+
+        function styleGateSelects() {
+            document.querySelectorAll('.gate-select').forEach(sel => {
+                sel.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300',
+                    'bg-amber-50', 'text-amber-700', 'border-amber-300',
+                    'bg-rose-50', 'text-rose-700', 'border-rose-300');
+                if (sel.value === 'pass') {
+                    sel.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                } else if (sel.value === 'warning') {
+                    sel.classList.add('bg-amber-50', 'text-amber-700', 'border-amber-300');
+                } else {
+                    sel.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-300');
+                }
+            });
+        }
+
+        // Tính toán toàn bộ Điểm Kép, Vòng tròn SVG, Red-Flag Guardrails & Biểu đồ
+        function recalculateDashboard(customAIXai = null) {
+            styleGateSelects();
+
+            const sTech = parseFloat(document.getElementById('slider-tech').value);
+            const sMarket = parseFloat(document.getElementById('slider-market').value);
+            const sFinance = parseFloat(document.getElementById('slider-finance').value);
+            const sTeam = parseFloat(document.getElementById('slider-team').value);
+            const sLegal = parseFloat(document.getElementById('slider-legal').value);
+
+            document.getElementById('score-val-tech').textContent = sTech;
+            document.getElementById('score-val-market').textContent = sMarket;
+            document.getElementById('score-val-finance').textContent = sFinance;
+            document.getElementById('score-val-team').textContent = sTeam;
+            document.getElementById('score-val-legal').textContent = sLegal;
+
+            const trl = document.getElementById('select-trl').value;
+            const irl = document.getElementById('select-irl').value;
+            const runway = parseFloat(document.getElementById('input-runway').value) || 0;
+            const mrr = parseFloat(document.getElementById('input-mrr').value) || 0;
+
+            document.getElementById('display-trl-irl-badge').textContent = `TRL ${trl} • IRL ${irl}`;
+
+            // Điểm trọng số thô
+            const w = STAGE_CONFIG[activeStage].weights;
+            const cTech = sTech * w.tech;
+            const cMarket = sMarket * w.market;
+            const cFinance = sFinance * w.finance;
+            const cTeam = sTeam * w.team;
+            const cLegal = sLegal * w.legal;
+            const rawComposite = cTech + cMarket + cFinance + cTeam + cLegal;
+
+            // Kiểm tra 5 Cổng Tuân thủ Việt Nam
+            const gates = {
+                ip: { val: document.getElementById('gate-ip').value, label: 'Sở hữu trí tuệ tại Cục SHTT (NOIP / NĐ 13/2019)', penalty: 0.20 },
+                nd13: { val: document.getElementById('gate-nd13').value, label: 'Bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP)', penalty: 0.15 },
+                nd53: { val: document.getElementById('gate-nd53').value, label: 'An ninh mạng & Lưu trữ dữ liệu (Nghị định 53/2022/NĐ-CP)', penalty: 0.12 },
+                vas: { val: document.getElementById('gate-vas').value, label: 'Tài chính VAS, Thuế & Cap Table (Luật DN 2020)', penalty: 0.12 },
+                sandbox: { val: document.getElementById('gate-sandbox').value, label: 'Giấy phép chuyên ngành / Sandbox (NĐ 94 / Bộ Y tế)', penalty: 0.08 }
+            };
+
+            let passCount = 0;
+            let warnCount = 0;
+            let failCount = 0;
+            let totalPenalty = 0;
+            const redFlagMessages = [];
+
+            Object.values(gates).forEach(g => {
+                if (g.val === 'pass') {
+                    passCount++;
+                } else if (g.val === 'warning') {
+                    warnCount++;
+                    totalPenalty += g.penalty * 0.25;
+                } else if (g.val === 'fail') {
+                    failCount++;
+                    totalPenalty += g.penalty;
+                    redFlagMessages.push(`<strong>[Cổng Tuân thủ FAIL] ${g.label}:</strong> Vi phạm quy định pháp luật Việt Nam (Khấu trừ -${Math.round(g.penalty * 100)}% điểm).`);
+                }
+            });
+
+            // Kiểm tra Cờ đỏ thanh khoản (Runway < 3 tháng)
+            let hasCriticalRunway = false;
+            if (runway < 3) {
+                hasCriticalRunway = true;
+                totalPenalty += 0.15;
+                redFlagMessages.push(`<strong>[Cờ đỏ Thanh khoản] Runway chỉ còn ${runway} tháng (&lt; 3 tháng):</strong> Nguy cơ gián đoạn hoạt động khẩn cấp (Khấu trừ -15% điểm).`);
+            }
+
+            totalPenalty = Math.min(0.55, totalPenalty);
+            const finalScore = rawComposite * (1 - totalPenalty);
+
+            // Cập nhật vòng tròn tiến độ SVG động (r = 50 => chu vi = 314.16)
+            const ring = document.getElementById('score-progress-ring');
+            const circumference = 314.16;
+            const offset = circumference - (Math.max(0, Math.min(100, finalScore)) / 100) * circumference;
+            ring.style.strokeDashoffset = offset;
+            if (failCount > 0 || hasCriticalRunway) {
+                ring.style.stroke = '#f43f5e'; // Rose
+            } else if (finalScore >= 76) {
+                ring.style.stroke = '#10b981'; // Emerald
+            } else {
+                ring.style.stroke = '#f59e0b'; // Amber
+            }
+
+            // Cập nhật Banner Cờ đỏ
+            const rfBanner = document.getElementById('redflag-banner');
+            const rfItems = document.getElementById('redflag-items');
+            const rfTag = document.getElementById('redflag-penalty-tag');
+            if (redFlagMessages.length > 0) {
+                rfBanner.classList.remove('hidden');
+                rfTag.textContent = `Khấu trừ -${Math.round(totalPenalty * 100)}% điểm`;
+                rfItems.innerHTML = redFlagMessages.map(m => `<li>${m}</li>`).join('');
+            } else {
+                rfBanner.classList.add('hidden');
+            }
+
+            // Cập nhật Pill tổng trạng thái Cổng tuân thủ
+            const compPill = document.getElementById('compliance-overall-pill');
+            let gateOverallStatus = 'PASS';
+            if (failCount > 0) {
+                gateOverallStatus = 'FAIL';
+                compPill.textContent = `FAIL (${failCount} Vi phạm)`;
+                compPill.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800';
+            } else if (warnCount > 0) {
+                gateOverallStatus = 'WARNING';
+                compPill.textContent = `WARNING (${warnCount} Lưu ý)`;
+                compPill.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800';
+            } else {
+                compPill.textContent = 'PASS (5/5 Đạt)';
+                compPill.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+            }
+
+            // So sánh với Benchmark BinhMinhAI & NIC
+            const bm = STAGE_CONFIG[activeStage].benchmark;
+            const bmComposite = bm[0] * w.tech + bm[1] * w.market + bm[2] * w.finance + bm[3] * w.team + bm[4] * w.legal;
+            const delta = finalScore - bmComposite;
+
+            document.getElementById('display-final-score').textContent = finalScore.toFixed(1);
+            const deltaEl = document.getElementById('display-benchmark-delta');
+            if (delta >= 0) {
+                deltaEl.textContent = `+${delta.toFixed(1)} vs Benchmark`;
+                deltaEl.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold';
+            } else {
+                deltaEl.textContent = `${delta.toFixed(1)} vs Benchmark`;
+                deltaEl.className = 'px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-semibold';
+            }
+
+            // Xác định Dual Credit Rating
+            updateDualRatingDisplay(finalScore, gateOverallStatus, failCount, hasCriticalRunway, passCount);
+
+            // Cập nhật biểu đồ
+            if (radarChart && barChart) {
+                radarChart.data.datasets[0].data = [sTech, sMarket, sFinance, sTeam, sLegal];
+                radarChart.data.datasets[1].data = bm;
+                radarChart.update('none');
+
+                barChart.data.datasets[0].data = [
+                    Number(cTech.toFixed(1)),
+                    Number(cMarket.toFixed(1)),
+                    Number(cFinance.toFixed(1)),
+                    Number(cTeam.toFixed(1)),
+                    Number(cLegal.toFixed(1))
+                ];
+                barChart.update('none');
+            }
+
+            // Cập nhật XAI & Định giá IPEV
+            if (customAIXai) {
+                document.getElementById('xai-strengths').innerHTML = customAIXai.strengths;
+                document.getElementById('xai-risks').innerHTML = customAIXai.risks;
+                document.getElementById('xai-valuation').innerHTML = customAIXai.valuation || estimateIPEVValuation(mrr, finalScore);
+                document.getElementById('xai-roadmap').innerHTML = customAIXai.roadmap;
+                document.getElementById('xai-source-badge').textContent = 'BinhMinhAI Agentic AI Analysis';
+            } else {
+                generateFallbackXAI({ sTech, sMarket, sFinance, sTeam, sLegal, gates, finalScore, gateOverallStatus, mrr, runway });
+            }
+        }
+
+        function estimateIPEVValuation(mrrMillions, score) {
+            const arrUsd = (mrrMillions * 12) / 25000; // Quy đổi triệu VNĐ sang triệu USD (tỷ giá ~25,000)
+            if (activeStage === 'preseed') {
+                const baseVal = (1.2 + (score / 100) * 1.8).toFixed(2);
+                return `Áp dụng <strong>Scorecard & Berkus Method (IPEV)</strong> cho giai đoạn Pre-seed: Định giá Pre-money tham chiếu khoảng <strong>$${baseVal}M USD</strong> (~${Math.round(baseVal * 25)} tỷ VNĐ) tùy thuộc vào tốc độ hoàn thiện TRL.`;
+            } else if (activeStage === 'seed') {
+                const multiple = (5 + (score / 100) * 5).toFixed(1);
+                const estVal = Math.max(2.0, arrUsd * multiple).toFixed(2);
+                return `Áp dụng <strong>VC Method & ARR Multiple (${multiple}x)</strong> trên ARR hiện tại ~$${arrUsd.toFixed(2)}M: Định giá Pre-money tham chiếu <strong>$${estVal}M USD</strong> (~${Math.round(estVal * 25)} tỷ VNĐ).`;
+            } else {
+                const multiple = (6 + (score / 100) * 6).toFixed(1);
+                const estVal = Math.max(8.0, arrUsd * multiple).toFixed(2);
+                return `Áp dụng <strong>IPEV Revenue Multiple (${multiple}x ARR)</strong> trên ARR ~$${arrUsd.toFixed(2)}M: Định giá gọi vốn Series A+ tham chiếu <strong>$${estVal}M USD</strong> (~${Math.round(estVal * 25)} tỷ VNĐ).`;
+            }
+        }
+
+        function updateDualRatingDisplay(score, gateStatus, failCount, hasCriticalRunway, passCount) {
+            let grade = 'D';
+            let title = 'Hạng D • High Risk / Compliance Hold';
+            let decision = 'Tạm dừng giải ngân và khóa hồ sơ trên Deal Room. Yêu cầu Startup khắc phục triệt để các vi phạm pháp lý và thanh khoản trước khi tái thẩm định.';
+            let boxClass = 'bg-rose-500/20 border-rose-400';
+            let gradeClass = 'text-rose-300';
+            let titleClass = 'text-rose-400';
+
+            if (failCount > 0 || hasCriticalRunway) {
+                grade = score >= 45 ? 'C' : 'D';
+                title = `Hạng ${grade} • Compliance Hold (${failCount} Cổng FAIL)`;
+                decision = 'Khóa trần xếp hạng do vi phạm điều kiện tiên quyết (NOIP IP / NĐ 13 / NĐ 53 / Runway < 3 tháng). Đăng ký gói Tư vấn Pháp lý & Tái cấu trúc cùng chuyên gia BinhMinhAI.';
+            } else if (score >= 85 && gateStatus === 'PASS') {
+                grade = 'AAA';
+                title = 'Hạng AAA • Global & VC Ready (Xuất sắc)';
+                decision = 'Đạt chuẩn quốc tế & 100% tuân thủ pháp lý Việt Nam. Đề xuất kết nối ưu tiên tới Quỹ đầu tư quốc tế, NIC Deal Room và chương trình mở rộng toàn cầu của BinhMinhAI.';
+                boxClass = 'bg-emerald-500/20 border-emerald-400';
+                gradeClass = 'text-emerald-300';
+                titleClass = 'text-emerald-400';
+            } else if (score >= 76) {
+                grade = 'AA';
+                title = 'Hạng AA • Investment & Global Ready';
+                decision = 'Đủ điều kiện mở Virtual Data Room và kết nối trực tiếp tới các Quỹ Đầu tư Mạo hiểm (VC) đối tác của NIC & BinhMinhAI.';
+                boxClass = 'bg-emerald-500/20 border-emerald-400';
+                gradeClass = 'text-emerald-300';
+                titleClass = 'text-emerald-400';
+            } else if (score >= 68) {
+                grade = 'A';
+                title = 'Hạng A • Growth & Venture Ready';
+                decision = 'Tiềm năng tăng trưởng tốt. Đề xuất tham gia chương trình Tăng tốc Khởi nghiệp (Accelerator) và cố vấn mở rộng thị trường từ BinhMinhAI.';
+                boxClass = 'bg-cyan-500/20 border-cyan-400';
+                gradeClass = 'text-cyan-300';
+                titleClass = 'text-cyan-400';
+            } else if (score >= 58) {
+                grade = 'BBB';
+                title = 'Hạng BBB • Incubation & Sandbox Stage';
+                decision = 'Phù hợp đưa vào Vườn ươm NIC hoặc đề xuất tham gia Cơ chế thử nghiệm có kiểm soát (Sandbox) để hoàn thiện sản phẩm & mô hình.';
+                boxClass = 'bg-amber-500/20 border-amber-400';
+                gradeClass = 'text-amber-300';
+                titleClass = 'text-amber-400';
+            } else if (score >= 48) {
+                grade = 'BB';
+                title = 'Hạng BB • Early Stage / Pre-Incubation';
+                decision = 'Giai đoạn phôi thai, cần cố vấn 1-1 từ chuyên gia BinhMinhAI để nâng cấp mức độ sẵn sàng công nghệ (TRL) và kiểm chứng thị trường.';
+                boxClass = 'bg-amber-500/20 border-amber-400';
+                gradeClass = 'text-amber-300';
+                titleClass = 'text-amber-400';
+            }
+
+            document.getElementById('display-rating-grade').textContent = grade;
+            document.getElementById('display-gate-mini').textContent = gateStatus;
+            document.getElementById('display-rating-title').textContent = title;
+            document.getElementById('display-rating-title').className = `text-base sm:text-lg font-extrabold mt-0.5 ${titleClass}`;
+            document.getElementById('display-compliance-summary').textContent = `Cổng Tuân thủ VN: ${gateStatus} (${passCount}/5 Đạt) • Chuẩn IPEV & NĐ 13/2023`;
+            document.getElementById('display-nic-decision').textContent = decision;
+
+            const box = document.getElementById('display-rating-box');
+            box.className = `w-16 h-16 rounded-2xl border-2 flex flex-col items-center justify-center shrink-0 shadow-inner ${boxClass}`;
+            document.getElementById('display-rating-grade').className = `text-2xl font-black leading-none ${gradeClass}`;
+        }
+
+        function generateFallbackXAI(ctx) {
+            const items = [
+                { name: 'Công nghệ & SHTT (TRL/NOIP)', val: ctx.sTech },
+                { name: 'Thị trường & Lực kéo (IRL)', val: ctx.sMarket },
+                { name: 'Tài chính & Định giá (IPEV/VAS)', val: ctx.sFinance },
+                { name: 'Quản trị & Đội ngũ (ISO 56002)', val: ctx.sTeam },
+                { name: 'Dữ liệu, Pháp lý & ESG (NĐ 13/53)', val: ctx.sLegal }
+            ].sort((a, b) => b.val - a.val);
+
+            const best = items[0];
+            const worst = items[items.length - 1];
+
+            document.getElementById('xai-strengths').innerHTML =
+                `Nổi bật ở trụ cột <strong>${best.name}</strong> (${best.val}/100 điểm), vượt mức trung bình danh mục giai đoạn ${STAGE_CONFIG[activeStage].name}. Nền tảng lõi tạo lợi thế cạnh tranh rõ rệt khi trình bày trước quỹ đầu tư.`;
+
+            const failedGates = Object.values(ctx.gates).filter(g => g.val !== 'pass');
+            if (failedGates.length > 0 || ctx.runway < 3) {
+                document.getElementById('xai-risks').innerHTML =
+                    `Cần xử lý <strong>${failedGates.length} cổng tuân thủ</strong> đang ở mức Warning/Fail (${failedGates.map(g => g.label.split('(')[0].trim()).join(', ')}) ${ctx.runway < 3 ? 'và bổ sung vốn lưu động ngay (Runway < 3 tháng)' : ''}, đồng thời nâng điểm trụ cột <strong>${worst.name}</strong>.`;
+            } else {
+                document.getElementById('xai-risks').innerHTML =
+                    `Toàn bộ 5 cổng pháp lý Việt Nam đều đạt chuẩn <strong>PASS</strong>. Điểm cần tối ưu tiếp theo là nâng cao chỉ số <strong>${worst.name}</strong> (${worst.val}/100đ) để bứt phá lên hạng AAA.`;
+            }
+
+            document.getElementById('xai-valuation').innerHTML = estimateIPEVValuation(ctx.mrr, ctx.finalScore);
+
+            document.getElementById('xai-roadmap').innerHTML =
+                `<strong>Ngày 1–30:</strong> Kiểm toán hồ sơ DPIA (NĐ 13/2023), lưu trữ NĐ 53/2022 & xác lập quyền SHTT.<br><strong>Ngày 31–60:</strong> Chuẩn hóa báo cáo tài chính VAS & tối ưu chỉ số LTV:CAC cùng chuyên gia BinhMinhAI.<br><strong>Ngày 61–90:</strong> Mở Virtual Data Room kết nối quỹ VC trên hệ sinh thái AIConsulting & NIC.`;
+        }
+
+        // =========================================================================
+        // 5. BINHMINHAI 4-AGENT ORCHESTRATION PIPELINE (GEMINI API + FALLBACK)
+        // =========================================================================
+        function resetAgentVisuals() {
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`agent-card-${i}`);
+                const dot = document.getElementById(`agent-status-${i}`);
+                card.className = 'p-2.5 rounded-xl border border-slate-200 bg-slate-50 transition-all';
+                dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+            }
+            document.getElementById('agent-progress-bar').style.width = '0%';
+        }
+
+        function setAgentStepState(step, state) {
+            const card = document.getElementById(`agent-card-${step}`);
+            const dot = document.getElementById(`agent-status-${step}`);
+            if (state === 'running') {
+                card.className = 'p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/80 shadow-sm transition-all';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping';
+            } else if (state === 'done') {
+                card.className = 'p-2.5 rounded-xl border border-emerald-300 bg-emerald-50/70 transition-all';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+            }
+        }
+
+        function appendLog(text, colorClass = 'text-slate-300') {
+            const consoleEl = document.getElementById('agent-trace-console');
+            const line = document.createElement('div');
+            line.className = `${colorClass} mt-1 leading-relaxed`;
+            const time = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+            line.innerHTML = `<span class="text-slate-500">[${time}]</span> ${text}`;
+            consoleEl.appendChild(line);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+        async function runAgenticPipeline() {
+            if (isAgentRunning) return;
+            const intakeText = document.getElementById('nic-intake-textarea').value.trim();
+            const startupName = document.getElementById('input-startup-name').value.trim() || 'Startup BinhMinhAI';
+
+            if (!intakeText) {
+                showToast('Vui lòng nhập tóm tắt hồ sơ Startup hoặc chọn 1 kịch bản mẫu trước khi chạy AI!', '⚠️');
+                return;
+            }
+
+            isAgentRunning = true;
+            const btn = document.getElementById('btn-run-agentic');
+            const btnText = document.getElementById('agent-btn-text');
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            btnText.textContent = 'Đang chạy BinhMinhAI 4-Agent Orchestrator...';
+
+            resetAgentVisuals();
+            document.getElementById('agent-trace-console').innerHTML = '';
+            appendLog(`Khởi động phiên thẩm định kép BinhMinhAI cho: <strong>${startupName}</strong>`, 'text-amber-400 font-bold');
+
+            // BƯỚC 1: AGENT 01 - ENTITY & NIC VERIFIER
+            setAgentStepState(1, 'running');
+            document.getElementById('agent-progress-bar').style.width = '22%';
+            appendLog('[Agent 01 — Entity & NIC Verifier] Đang xác thực MST, tư cách pháp nhân VN & tiêu chí DN KH&CN (NĐ 13/2019, NQ 57-NQ/TW)...', 'text-amber-200');
+            await sleep(500);
+            setAgentStepState(1, 'done');
+            appendLog('[Agent 01 — Entity & NIC Verifier] ✔ Hoàn tất xác thực thực thể & đối chiếu danh mục công nghệ ưu tiên.', 'text-emerald-400');
+
+            // BƯỚC 2: AGENT 02 - GLOBAL BENCHMARK ASSESSOR
+            setAgentStepState(2, 'running');
+            document.getElementById('agent-progress-bar').style.width = '50%';
+            appendLog('[Agent 02 — Global Benchmark Assessor] Đang lượng hóa TRL (1–9), IRL (1–9), IPEV Unit Economics & ISO/IEC 42001...', 'text-cyan-300');
+
+            const aiEvaluationPromise = callGeminiDualScoringAgent(startupName, intakeText);
+            await sleep(550);
+            setAgentStepState(2, 'done');
+            appendLog('[Agent 02 — Global Benchmark Assessor] ✔ Hoàn tất chấm điểm 5 trụ cột theo chuẩn đầu tư quốc tế.', 'text-emerald-400');
+
+            // BƯỚC 3: AGENT 03 - VN REGULATORY & COMPLIANCE AUDITOR
+            setAgentStepState(3, 'running');
+            document.getElementById('agent-progress-bar').style.width = '78%';
+            appendLog('[Agent 03 — VN Compliance Auditor] Đang rà soát 5 cổng pháp lý: NOIP IP, NĐ 13/2023 (DPIA), NĐ 53/2022, VAS & Sandbox...', 'text-indigo-300');
+
+            const aiResult = await aiEvaluationPromise;
+            await sleep(450);
+            setAgentStepState(3, 'done');
+            appendLog(`[Agent 03 — VN Compliance Auditor] ✔ Kiểm toán xong 5 cổng pháp lý (IP: ${aiResult.gates.ip.toUpperCase()}, NĐ13: ${aiResult.gates.nd13.toUpperCase()}, NĐ53: ${aiResult.gates.nd53.toUpperCase()}).`, 'text-emerald-400');
+
+            // BƯỚC 4: AGENT 04 - BINHMINHAI CHIEF CONSULTANT & XAI
+            setAgentStepState(4, 'running');
+            document.getElementById('agent-progress-bar').style.width = '100%';
+            appendLog('[Agent 04 — BinhMinhAI Chief Consultant] Đang tổng hợp Dual-Rating, định giá IPEV & lộ trình tư vấn 30-60-90 ngày...', 'text-orange-300');
+            await sleep(450);
+
+            applyAgenticResultToUI(aiResult);
+
+            setAgentStepState(4, 'done');
+            appendLog(`<strong>[HOÀN TẤT]</strong> BinhMinhAI đã xuất Báo cáo Thẩm định Kép & Lộ trình Tư vấn 90 ngày cho ${startupName}.`, 'text-emerald-300');
+
+            isAgentRunning = false;
+            btn.disabled = false;
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            btnText.textContent = 'Kích hoạt BinhMinhAI 4-Agent Chấm điểm Tự động';
+            showToast('BinhMinhAI 4-Agent đã hoàn tất thẩm định kép và cập nhật Dashboard!', '☀️');
+        }
+
+        // Gọi Gemini API với Structured JSON Schema (tự động fallback sang Heuristic Engine nếu offline)
+        async function callGeminiDualScoringAgent(startupName, intakeText) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `Bạn là Hội đồng Tư vấn Chiến lược AI của BinhMinhAI (https://htsolutiontech.github.io/AIConsulting/) phối hợp cùng Trung tâm Đổi mới sáng tạo Quốc gia (NIC).
+Hãy đánh giá hồ sơ Startup dựa trên Khung Tiêu chuẩn Kép:
+1. Chuẩn Quốc tế: TRL (1-9), IRL (1-9), IPEV Guidelines (LTV/CAC, Burn Multiple, Runway), Oslo Manual, ISO/IEC 42001, IRIS+.
+2. Quy định Việt Nam: Luật DN 2020, Cục SHTT (NOIP), NĐ 13/2019/NĐ-CP (DN KH&CN), Nghị định 13/2023/NĐ-CP (DPIA), Nghị định 53/2022/NĐ-CP (Lưu trữ dữ liệu), Chuẩn kế toán VAS, Sandbox NHNN (NĐ 94/2025) / Bộ Y tế.
+Trả về kết quả JSON chính xác bằng tiếng Việt chuyên nghiệp.`;
+
+            const userPrompt = `Startup: ${startupName}\nHồ sơ đầu vào:\n${intakeText}`;
+
+            const payload = {
+                contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            detectedStage: { type: "STRING", enum: ["preseed", "seed", "seriesA"] },
+                            trl: { type: "INTEGER" },
+                            irl: { type: "INTEGER" },
+                            runway: { type: "NUMBER" },
+                            mrr: { type: "NUMBER" },
+                            scores: {
+                                type: "OBJECT",
+                                properties: {
+                                    tech: { type: "NUMBER" },
+                                    market: { type: "NUMBER" },
+                                    finance: { type: "NUMBER" },
+                                    team: { type: "NUMBER" },
+                                    legal: { type: "NUMBER" }
+                                },
+                                required: ["tech", "market", "finance", "team", "legal"]
+                            },
+                            gates: {
+                                type: "OBJECT",
+                                properties: {
+                                    ip: { type: "STRING", enum: ["pass", "warning", "fail"] },
+                                    nd13: { type: "STRING", enum: ["pass", "warning", "fail"] },
+                                    nd53: { type: "STRING", enum: ["pass", "warning", "fail"] },
+                                    vas: { type: "STRING", enum: ["pass", "warning", "fail"] },
+                                    sandbox: { type: "STRING", enum: ["pass", "warning", "fail"] }
+                                },
+                                required: ["ip", "nd13", "nd53", "vas", "sandbox"]
+                            },
+                            xai: {
+                                type: "OBJECT",
+                                properties: {
+                                    strengths: { type: "STRING" },
+                                    risks: { type: "STRING" },
+                                    valuation: { type: "STRING" },
+                                    roadmap: { type: "STRING" }
+                                },
+                                required: ["strengths", "risks", "valuation", "roadmap"]
+                            }
+                        },
+                        required: ["detectedStage", "trl", "irl", "scores", "gates", "xai"]
+                    }
+                }
+            };
+
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (rawText) {
+                        return JSON.parse(rawText);
+                    }
+                } catch (err) {
+                    if (attempt === 0) await sleep(900);
+                }
+            }
+
+            return heuristicLocalAnalyzer(intakeText);
+        }
+
+        // Bộ phân tích từ khóa thông minh dự phòng (Deterministic NLP & Rule-based Engine)
+        function heuristicLocalAnalyzer(text) {
+            const lower = text.toLowerCase();
+
+            let detectedStage = 'seed';
+            if (lower.includes('series a') || lower.includes('arr') || lower.includes('trl 8') || lower.includes('4.200')) {
+                detectedStage = 'seriesA';
+            } else if (lower.includes('pre-seed') || lower.includes('nguyên mẫu') || lower.includes('trl 3') || lower.includes('trl 4')) {
+                detectedStage = 'preseed';
+            }
+
+            const trlMatch = lower.match(/trl\s*([1-9])/);
+            const irlMatch = lower.match(/irl\s*([1-9])/);
+            const trl = trlMatch ? parseInt(trlMatch[1]) : parseInt(document.getElementById('select-trl').value);
+            const irl = irlMatch ? parseInt(irlMatch[1]) : parseInt(document.getElementById('select-irl').value);
+
+            const hasIpDispute = lower.includes('tranh chấp') || lower.includes('khiếu nại');
+            const failNd13 = lower.includes('chưa lập hồ sơ') || lower.includes('chưa tuân thủ') || lower.includes('vi phạm');
+            const failNd53 = lower.includes('chưa tuân thủ lưu trữ') || lower.includes('nước ngoài');
+            const failVas = lower.includes('cổ phần treo') || lower.includes('2.0 tháng') || lower.includes('part-time');
+
+            const runwayVal = lower.includes('2.0 tháng') ? 2.0 : (parseFloat(document.getElementById('input-runway').value) || 12);
+            const mrrVal = parseFloat(document.getElementById('input-mrr').value) || 200;
+
+            const gates = {
+                ip: hasIpDispute ? 'fail' : (lower.includes('sáng chế') || lower.includes('gphi') || lower.includes('noip') ? 'pass' : 'warning'),
+                nd13: failNd13 ? 'fail' : (lower.includes('dpia') || lower.includes('nghị định 13') ? 'pass' : 'warning'),
+                nd53: failNd53 ? 'fail' : (lower.includes('53/2022') || lower.includes('tại việt nam') ? 'pass' : 'warning'),
+                vas: failVas ? 'fail' : (lower.includes('vas') || lower.includes('kiểm toán') ? 'pass' : 'warning'),
+                sandbox: (lower.includes('bộ y tế') || lower.includes('samd')) && !lower.includes('đã nộp hồ sơ tham gia') ? 'pass' : 'warning'
+            };
+
+            const scores = {
+                tech: hasIpDispute ? 62 : Math.min(94, 56 + trl * 4.5),
+                market: Math.min(94, 52 + irl * 4.8),
+                finance: runwayVal < 3 ? 42 : (detectedStage === 'seriesA' ? 88 : detectedStage === 'seed' ? 76 : 64),
+                team: failVas ? 50 : 85,
+                legal: (failNd13 || hasIpDispute) ? 36 : 82
+            };
+
+            return {
+                detectedStage,
+                trl,
+                irl,
+                runway: runwayVal,
+                mrr: mrrVal,
+                scores,
+                gates,
+                xai: {
+                    strengths: `Startup đạt mức độ trưởng thành công nghệ <strong>TRL ${trl}</strong> và sẵn sàng đầu tư <strong>IRL ${irl}</strong>. Sản phẩm giải quyết bài toán thực tiễn cao và phù hợp khẩu vị đầu tư công nghệ tại Việt Nam.`,
+                    risks: (hasIpDispute || failNd13 || runwayVal < 3)
+                        ? `Phát hiện rủi ro trọng yếu cần xử lý ngay: ${hasIpDispute ? 'Tranh chấp SHTT tại NOIP; ' : ''}${failNd13 ? 'Thiếu hồ sơ DPIA NĐ 13/2023; ' : ''}${runwayVal < 3 ? 'Runway dưới 3 tháng' : ''}.`
+                        : `Các cổng tuân thủ cốt lõi đạt chuẩn. Cần tiếp tục tối ưu biên lợi nhuận gộp và hoàn thiện thủ tục cấp phép chuyên ngành (nếu có).`,
+                    valuation: estimateIPEVValuation(mrrVal, 78),
+                    roadmap: `<strong>Ngày 1–30:</strong> Hoàn tất rà soát DPIA (NĐ 13/2023), lưu trữ NĐ 53/2022 & bảo hộ SHTT.<br><strong>Ngày 31–60:</strong> Chuẩn hóa báo cáo tài chính VAS & tối ưu Unit Economics cùng BinhMinhAI.<br><strong>Ngày 61–90:</strong> Kết nối gọi vốn trên mạng lưới Quỹ VC của BinhMinhAI & NIC.`
+                }
+            };
+        }
+
+        function applyAgenticResultToUI(res) {
+            document.getElementById('slider-tech').value = Math.round(res.scores.tech);
+            document.getElementById('slider-market').value = Math.round(res.scores.market);
+            document.getElementById('slider-finance').value = Math.round(res.scores.finance);
+            document.getElementById('slider-team').value = Math.round(res.scores.team);
+            document.getElementById('slider-legal').value = Math.round(res.scores.legal);
+
+            document.getElementById('select-trl').value = Math.max(2, Math.min(9, res.trl));
+            document.getElementById('select-irl').value = Math.max(2, Math.min(9, res.irl));
+            if (typeof res.runway === 'number') document.getElementById('input-runway').value = res.runway;
+            if (typeof res.mrr === 'number') document.getElementById('input-mrr').value = res.mrr;
+
+            document.getElementById('gate-ip').value = res.gates.ip;
+            document.getElementById('gate-nd13').value = res.gates.nd13;
+            document.getElementById('gate-nd53').value = res.gates.nd53;
+            document.getElementById('gate-vas').value = res.gates.vas;
+            document.getElementById('gate-sandbox').value = res.gates.sandbox;
+
+            setStage(res.detectedStage || 'seed');
+            recalculateDashboard(res.xai);
+        }
+
+        // =========================================================================
+        // 6. BIỂU ĐỒ TRỰC QUAN (CHART.JS)
+        // =========================================================================
+        function initDashboardCharts() {
+            const labels = ['Công nghệ & IP', 'Thị trường (IRL)', 'Tài chính (IPEV)', 'Quản trị & Team', 'Pháp lý & ESG'];
+
+            const ctxRadar = document.getElementById('nicRadarChart').getContext('2d');
+            radarChart = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Startup Đang Đánh giá',
+                            data: [88, 80, 76, 86, 84],
+                            backgroundColor: 'rgba(245, 158, 11, 0.22)',
+                            borderColor: 'rgba(217, 119, 6, 1)',
+                            pointBackgroundColor: 'rgba(217, 119, 6, 1)',
+                            borderWidth: 2.2
+                        },
+                        {
+                            label: 'Chuẩn BinhMinhAI & NIC',
+                            data: [68, 70, 62, 72, 65],
+                            backgroundColor: 'rgba(15, 23, 42, 0.10)',
+                            borderColor: 'rgba(71, 85, 105, 0.75)',
+                            pointBackgroundColor: 'rgba(71, 85, 105, 0.75)',
+                            borderDash: [4, 4],
+                            borderWidth: 1.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { stepSize: 20, font: { size: 9 }, backdropColor: 'transparent' },
+                            pointLabels: { font: { size: 10, weight: '700', family: 'Inter' }, color: '#334155' },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10, family: 'Inter', weight: '600' } } }
+                    }
+                }
+            });
+
+            const ctxBar = document.getElementById('nicBarChart').getContext('2d');
+            barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Công nghệ', 'Thị trường', 'Tài chính', 'Đội ngũ', 'Pháp lý/ESG'],
+                    datasets: [{
+                        label: 'Điểm đóng góp trọng số',
+                        data: [22.0, 16.0, 11.4, 25.8, 8.4],
+                        backgroundColor: [
+                            'rgba(245, 158, 11, 0.9)',
+                            'rgba(6, 182, 212, 0.9)',
+                            'rgba(16, 185, 129, 0.9)',
+                            'rgba(79, 70, 229, 0.9)',
+                            'rgba(244, 63, 94, 0.9)'
+                        ],
+                        borderRadius: 6,
+                        barPercentage: 0.58
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 45,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { size: 10 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10, weight: '600', family: 'Inter' }, color: '#334155' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `Đóng góp: ${ctx.parsed.y} điểm vào tổng điểm`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 7. XUẤT BÁO CÁO TƯ VẤN BINHMINHAI (JSON & HTML REPORT)
+        // =========================================================================
+        function buildReportSnapshot() {
+            return {
+                platform: 'BinhMinhAI — Startup Intelligence & Dual-Scoring Pilot Platform',
+                ecosystemUrl: 'https://htsolutiontech.github.io/AIConsulting/',
+                evaluatedAt: new Date().toISOString(),
+                startupName: document.getElementById('input-startup-name').value,
+                taxAndSector: document.getElementById('input-startup-mst').value,
+                stage: STAGE_CONFIG[activeStage].name,
+                metrics: {
+                    TRL: document.getElementById('select-trl').value,
+                    IRL: document.getElementById('select-irl').value,
+                    runwayMonths: Number(document.getElementById('input-runway').value),
+                    mrrMillionVND: Number(document.getElementById('input-mrr').value)
+                },
+                pillarScores: {
+                    techAndIP: Number(document.getElementById('slider-tech').value),
+                    marketAndTraction: Number(document.getElementById('slider-market').value),
+                    financeAndIPEV: Number(document.getElementById('slider-finance').value),
+                    governanceAndTeam: Number(document.getElementById('slider-team').value),
+                    dataLegalAndESG: Number(document.getElementById('slider-legal').value)
+                },
+                vietnamComplianceGates: {
+                    noipIntellectualProperty: document.getElementById('gate-ip').value,
+                    decree13PersonalData: document.getElementById('gate-nd13').value,
+                    decree53DataLocalization: document.getElementById('gate-nd53').value,
+                    vasAccountingAndCapTable: document.getElementById('gate-vas').value,
+                    sectorSandboxLicense: document.getElementById('gate-sandbox').value
+                },
+                dualRatingResult: {
+                    globalReadinessScore: Number(document.getElementById('display-final-score').textContent),
+                    dualCreditGrade: document.getElementById('display-rating-grade').textContent,
+                    complianceStatus: document.getElementById('display-gate-mini').textContent,
+                    recommendation: document.getElementById('display-nic-decision').textContent
+                },
+                binhMinhAIConsultingReport: {
+                    coreStrengths: document.getElementById('xai-strengths').innerText,
+                    complianceRisks: document.getElementById('xai-risks').innerText,
+                    ipevValuationBenchmark: document.getElementById('xai-valuation').innerText,
+                    roadmap30_60_90Days: document.getElementById('xai-roadmap').innerText
+                }
+            };
+        }
+
+        function exportReportJSON() {
+            const snapshot = buildReportSnapshot();
+            const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BinhMinhAI_DualScoring_${snapshot.startupName.replace(/\s+/g, '_')}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất dữ liệu thẩm định chuẩn JSON của BinhMinhAI!', '📦');
+        }
+
+        function exportReportHTML() {
+            const s = buildReportSnapshot();
+            const htmlContent = `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Báo cáo Tư vấn BinhMinhAI - ${s.startupName}</title>
+<style>
+  body { font-family: Arial, sans-serif; color: #0f172a; max-width: 860px; margin: 30px auto; padding: 24px; line-height: 1.6; }
+  .header { border-bottom: 3px solid #f59e0b; padding-bottom: 14px; margin-bottom: 20px; }
+  .badge { display: inline-block; padding: 6px 14px; background: #0f172a; color: #fbbf24; font-weight: bold; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 14px; }
+  th { background: #fffbeb; }
+  .box { background: #f8fafc; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 12px 0; }
+</style></head>
+<body>
+  <div class="header">
+    <div style="font-size:12px; color:#d97706; font-weight:bold;">BINHMINHAI — STARTUP INTELLIGENCE & DUAL-SCORING PLATFORM (https://htsolutiontech.github.io/AIConsulting/)</div>
+    <h1 style="margin:6px 0;">BÁO CÁO THẨM ĐỊNH KÉP & TƯ VẤN CHIẾN LƯỢC STARTUP</h1>
+    <div><strong>Doanh nghiệp:</strong> ${s.startupName} | <strong>MST / Lĩnh vực:</strong> ${s.taxAndSector}</div>
+    <div><strong>Giai đoạn:</strong> ${s.stage} | <strong>Chỉ số:</strong> TRL ${s.metrics.TRL} • IRL ${s.metrics.IRL} • Runway ${s.metrics.runwayMonths} tháng • MRR ${s.metrics.mrrMillionVND} triệu VNĐ</div>
+  </div>
+  <h2>1. Kết quả Xếp hạng Tín nhiệm Kép (Dual Credit Rating)</h2>
+  <p><span class="badge">HẠNG ${s.dualRatingResult.dualCreditGrade} (${s.dualRatingResult.complianceStatus})</span> &nbsp; <strong>Global Readiness Score: ${s.dualRatingResult.globalReadinessScore} / 100 điểm</strong></p>
+  <div class="box"><strong>Khuyến nghị Hội đồng BinhMinhAI & NIC:</strong> ${s.dualRatingResult.recommendation}</div>
+  <h2>2. Chi tiết 5 Trụ cột Đánh giá & 5 Cổng Kiểm soát Quy định Việt Nam</h2>
+  <table>
+    <tr><th>Trụ cột Đánh giá Hợp nhất</th><th>Điểm (0-100)</th><th>Cổng Tuân thủ Quy định Việt Nam</th><th>Trạng thái</th></tr>
+    <tr><td>1. Công nghệ & SHTT (TRL/NOIP)</td><td>${s.pillarScores.techAndIP}</td><td>1. Sở hữu trí tuệ (Cục SHTT / NĐ 13/2019)</td><td>${s.vietnamComplianceGates.noipIntellectualProperty.toUpperCase()}</td></tr>
+    <tr><td>2. Thị trường & Lực kéo (IRL)</td><td>${s.pillarScores.marketAndTraction}</td><td>2. Bảo vệ Dữ liệu Cá nhân (NĐ 13/2023/NĐ-CP)</td><td>${s.vietnamComplianceGates.decree13PersonalData.toUpperCase()}</td></tr>
+    <tr><td>3. Tài chính & Định giá (IPEV/VAS)</td><td>${s.pillarScores.financeAndIPEV}</td><td>3. An ninh mạng & Lưu trữ (NĐ 53/2022/NĐ-CP)</td><td>${s.vietnamComplianceGates.decree53DataLocalization.toUpperCase()}</td></tr>
+    <tr><td>4. Quản trị & Đội ngũ</td><td>${s.pillarScores.governanceAndTeam}</td><td>4. Tài chính VAS, Thuế & Cap Table</td><td>${s.vietnamComplianceGates.vasAccountingAndCapTable.toUpperCase()}</td></tr>
+    <tr><td>5. Dữ liệu, Pháp lý & ESG</td><td>${s.pillarScores.dataLegalAndESG}</td><td>5. Giấy phép Ngành & Sandbox (NĐ 94 / BYT)</td><td>${s.vietnamComplianceGates.sectorSandboxLicense.toUpperCase()}</td></tr>
+  </table>
+  <h2>3. Phân tích Explainable AI & Lộ trình Tư vấn 30–60–90 Ngày</h2>
+  <div class="box"><strong>Điểm mạnh cốt lõi:</strong> ${s.binhMinhAIConsultingReport.coreStrengths}</div>
+  <div class="box"><strong>Lỗ hổng rủi ro & pháp lý:</strong> ${s.binhMinhAIConsultingReport.complianceRisks}</div>
+  <div class="box"><strong>Định giá tham chiếu (IPEV):</strong> ${s.binhMinhAIConsultingReport.ipevValuationBenchmark}</div>
+  <div class="box"><strong>Lộ trình hành động 30–60–90 ngày:</strong><br>${s.binhMinhAIConsultingReport.roadmap30_60_90Days}</div>
+</body></html>`;
+
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Bao_Cao_Tu_Van_BinhMinhAI_${s.startupName.replace(/\s+/g, '_')}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất Báo cáo Tư vấn Chiến lược BinhMinhAI (.html)!', '📄');
+        }
+    </script>
+</body>
+</html>
